@@ -1,41 +1,26 @@
-import gc
-import dvsc
-
 class VirtualMachine:
     def __init__(self):
         self.memory = {}
-        self.flags = {"CUF": False}
-        self.functions = {}
         self.bytes = 6000
         self.pc = 0
         self.running = True
         self.output = ""
-        self.registers = {'DUN1': 0, 'DUN2': 0, 'DUN3': 0, 'DUN4': 0, 'DCN': 0, 'DSN': 0}
+        self.registers = {'DUN1': 0, 'DUN2': 0, 'DUN3': 0, 'DUN4': 0, 'DCN': 0, 'DSN': self.pc}
 
     def reset(self):
         self.memory = {}
-        self.flags = {"CUF": False}
-        self.functions = {}
         self.bytes = 6000
         self.pc = 0
         self.running = True
         self.output = ""
-        self.registers = {'DUN1': 0, 'DUN2': 0, 'DUN3': 0, 'DUN4': 0, 'DCN': 0, 'DSN': 0}
-
-    def raise_code(self, text):
-        self.output += f"ERROR: {text}"
-        self.running = False
+        self.registers = {'DUN1': 0, 'DUN2': 0, 'DUN3': 0, 'DUN4': 0, 'DCN': 0, 'DSN': self.pc}
 
     def execute(self, instructions):
         self.reset()
         lines = instructions.strip().split('\n')
         while self.running and self.pc < len(lines):
             instr = lines[self.pc].strip().split()
-            gc.disable()
             if not instr:
-                self.pc += 1
-                continue
-            if instr == ";":
                 self.pc += 1
                 continue
             
@@ -80,45 +65,18 @@ class VirtualMachine:
                         cell, val = args
                         self.memory[cell] = val
                         self.bytes -= len(cell)
+
+                        if cell not in self.memory:
+                            self.output += f"Oops, the element not in the memory - {cell}:\n\t- Please, check, good writed element name"
+                            self.running = False
                     case "cleancell":
                         cell = args[0]
                         self.memory[cell] = ""
-
-                    case "delcell":
-                        cell = args[0]
-                        self.memory.pop(cell)
-
-                    case "jmp":
-                        line = int(args[0])
-                        self.pc = line + 1
-
-                    case "beep":
-                        dvsc.beep(590, 1.0, 46000)
-
-                    case "file":
-                        pass
-
-                    case "count":
-                        self.flags["CUF"] = True
-
-                    case "plscount":
-                        if self.flags["CUF"] == True:
-                            self.registers["DCN"] += 1
-
-                    case "mnscount":
-                        if self.flags["CUF"] == True:
-                            self.registers["DCN"] -= 1
-
-
-                self.registers["DSN"] += self.pc
-
+        
             except Exception as e:
-                self.output += f"The line error corrupted an emulator, line {self.pc + 1}, error:\n\t"
-                if type(e).__name__ == "KeyError":
-                    self.raise_code("absent memory cell or register")
-                
+                self.output += f"The line error corrupted the emulator, line {self.pc + 1}, error: {e}\n"
                 self.running = False
 
             self.pc += 1
 
-        return self.output
+        return self.output, self.registers

@@ -1,8 +1,6 @@
 # Dexality
 
-!["Иконка"](https://github.com/gemnibro-ux/Pixel-Flash/blob/main/icon.png)
-
-_Спойлер: Эмулятор находится в разработке. Если заметите баг то предупредите!_
+!["Иконка"](https://github.com/gemnibro-ux/Dexality/blob/main/icon.png)
 
 Dexality (бывший Pixel Flash) — Это небольшой эмулятор, написаный на Python, созданный для тестирования всяких функции и для эксперементов. Он написан спецально для иследователей, энтузиастов и любетелей кастомных эмуляторов. В нем базовая работа ячеек и регистров и удобные функции. В нем находится 10 различных функции. Таких как cell, halt, move, add и многих других, мы обсудим внизу! Так что, прочитайте **ВНИМАТЕЛЬНО** весь текст...
 
@@ -16,6 +14,7 @@ Dexality (бывший Pixel Flash) — Это небольшой эмулято
 ## Главные функции
 
 1. move РЕГИСТР ЗНАЧЕНИЯ_ИЛИ_РЕГИСТР:
+   !["НОГИ ПТИЧИЙ ПОМЕТ"](https://github.com/gemnibro-ux/Dexality/blob/main/fascialnie_prostranstva_stopi-1230883476.jpg)
 - Функция, которая перемешивает первый регистр со голым значениям
 - Также она может двигать регистр к другому регистру
 
@@ -29,16 +28,17 @@ Dexality (бывший Pixel Flash) — Это небольшой эмулято
 - Создаёт в памяти временную ячейку данных со указаным значением
 
 5. halt
+   !["Х"](https://github.com/gemnibro-ux/Dexality/blob/main/znak-stop-i-stop-liniia-1-805676338.webp)
 - Эта функция останавливает терминал
 
 Другие функции находится в документации Dexality
 
 ## Примерный код
 1. Чтобы всё заработало скачайте Python и библеотеку Pillow. Рекомендуется скачать версию 3.12 или выше.
-2. Скачайте эмулятор по ссылке: [Веб-Сайт](https://gemnibro-ux.github.io/Dexality "The site!")
+2. Скачайте эмулятор по ссылке: 
 3. Запустите код и наслаждайтесь!<br><br><br>
-
-![Кот тапает в клаву](https://github.com/gemnibro-ux/Pixel-Flash/blob/main/letsgo.gif)<br><br><br>
+![Кот тапает в клаву](https://github.com/gemnibro-ux/Dexality/blob/main/kaknakachatruki-2344830061.jpg)<br>
+![Кот тапает в клаву](https://github.com/gemnibro-ux/Dexality/blob/main/letsgo.gif)<br><br><br>
 Ссылки ;):<br>
 Мой веб-сайт: [Веб-Сайт](https://gemnibro-ux.github.io "The site!")<br>
 Мой YouTube: [YouTube](https://www.youtube.com/channel/UCy8o6X8bEyYThhQokJyjgoA "YouTube")<br>
