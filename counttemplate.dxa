@@ -1,0 +1,32 @@
+cell text InitCounter
+msg cell text
+
+; initialization the counter
+count
+
+msg reg DCN
+
+corcell text Before
+msg cell text
+
+; We increase the counter
+plscount
+plscount
+
+msg reg DCN
+
+corcell text After
+msg cell text
+
+; Reducing the counter
+mnscount
+
+msg reg DCN
+
+corcell text =============
+msg cell text
+
+corcell text CountTemplate
+msg cell text
+
+halt
