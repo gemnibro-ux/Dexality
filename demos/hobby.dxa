@@ -1,0 +1,39 @@
+; hobby other people
+cell Alex Alex=Programming
+cell Sasha Sasha=Plumbing
+cell Yana Yana=Art
+cell Kris Kris=GameCreator
+cell Jake Jake=Designer
+cell Max Max=GamerAndYoutuber
+cell Speed Speed=StreamerAndYoutuber
+cell ManInMask ManInMask=DonorAndBloger
+cell Michael Michael=Programing
+cell Aisha Aisha=Cooking
+cell Ernar Ernar=Builder
+
+; create headings
+
+cell heading1 HobbyOtherPeople
+cell heading2 List:
+cell heading3	Output:_people_have_got_other_interest
+cell sperator =====================
+ 
+; output on console
+
+msg cell heading1
+msg cell sperator
+msg cell heading2
+msg cell Alex
+msg cell Sasha
+msg cell Yana
+msg cell Kris
+msg cell Jake
+msg cell Max
+msg cell Speed
+msg cell ManInMask
+msg cell Michael
+msg cell Aisha
+msg cell Ernar
+
+msg cell sperator
+msg cell heading3

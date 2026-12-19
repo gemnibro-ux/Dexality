@@ -1,0 +1,28 @@
+move DUN1 5000
+move DUN2 1000
+cell hi Welcome_to_dexality!
+cell a b
+
+msg prt hi
+
+trns a DUN1
+add DUN1 DUN2
+msg prt a
+
+sub DUN1 DUN2
+msg prt a
+
+mul DUN1 DUN2
+msg prt a
+
+div DUN1 DUN2
+msg prt a
+
+corcell hi Dexality_so_cool!
+msg prt hi
+
+cleancell hi
+msg prt hi
+
+halt
+
